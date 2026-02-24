@@ -1,0 +1,392 @@
+/*
+ * Google News Sitemap — Admin Styles
+ * Modernist minimalist design with slate palette and CSS custom properties.
+ *
+ * @package GoogleNewsSitemap
+ */
+
+/* ─── Design tokens ──────────────────────────────────────────────────────── */
+:root {
+	--gns-slate-50:  #f8fafc;
+	--gns-slate-100: #f1f5f9;
+	--gns-slate-200: #e2e8f0;
+	--gns-slate-300: #cbd5e1;
+	--gns-slate-500: #64748b;
+	--gns-slate-700: #334155;
+	--gns-slate-900: #0f172a;
+
+	--gns-accent:        #1e40af; /* deep blue */
+	--gns-accent-light:  #dbeafe;
+	--gns-accent-hover:  #1d4ed8;
+
+	--gns-success:       #15803d;
+	--gns-success-light: #dcfce7;
+	--gns-warning:       #a16207;
+	--gns-warning-light: #fef9c3;
+	--gns-danger:        #be123c;
+	--gns-danger-light:  #ffe4e6;
+
+	--gns-radius:   4px;
+	--gns-radius-lg: 6px;
+	--gns-shadow:   0 1px 3px rgba(0 0 0 / .08), 0 1px 2px rgba(0 0 0 / .06);
+	--gns-transition: 140ms ease;
+}
+
+/* ─── Page chrome ────────────────────────────────────────────────────────── */
+.gns-wrap {
+	max-width: 860px;
+	padding-top: 8px;
+}
+
+.gns-page-header {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	margin-bottom: 0;
+}
+
+.gns-page-header h1 {
+	margin: 0;
+	font-size: 1.5rem;
+	font-weight: 600;
+	color: var(--gns-slate-900);
+	letter-spacing: -0.01em;
+}
+
+.gns-view-link {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	font-size: 0.8125rem;
+	color: var(--gns-accent);
+	text-decoration: none;
+	padding: 3px 8px;
+	border: 1px solid var(--gns-accent-light);
+	border-radius: var(--gns-radius);
+	background: var(--gns-accent-light);
+	transition: background var(--gns-transition), border-color var(--gns-transition);
+}
+
+.gns-view-link:hover,
+.gns-view-link:focus {
+	background: #bfdbfe;
+	border-color: #93c5fd;
+	color: var(--gns-accent-hover);
+	text-decoration: none;
+}
+
+.gns-view-link .dashicons {
+	font-size: 13px;
+	width: 13px;
+	height: 13px;
+	margin-top: 1px;
+}
+
+/* ─── Tab navigation ─────────────────────────────────────────────────────── */
+.gns-tab-nav {
+	display: flex;
+	gap: 0;
+	margin: 24px 0 0;
+	border-bottom: 2px solid var(--gns-slate-200);
+}
+
+.gns-tab {
+	display: inline-block;
+	padding: 9px 18px;
+	font-size: 0.875rem;
+	font-weight: 500;
+	color: var(--gns-slate-500);
+	text-decoration: none;
+	border-bottom: 2px solid transparent;
+	margin-bottom: -2px;
+	transition: color var(--gns-transition), border-color var(--gns-transition);
+}
+
+.gns-tab:hover,
+.gns-tab:focus {
+	color: var(--gns-slate-700);
+	text-decoration: none;
+}
+
+.gns-tab--active {
+	color: var(--gns-accent);
+	border-bottom-color: var(--gns-accent);
+}
+
+/* ─── Settings body ──────────────────────────────────────────────────────── */
+.gns-settings-body {
+	margin-top: 20px;
+}
+
+/* ─── Settings table ─────────────────────────────────────────────────────── */
+.gns-settings-body .form-table {
+	border-collapse: separate;
+	border-spacing: 0;
+}
+
+.gns-settings-body .form-table th {
+	width: 220px;
+	padding: 16px 20px 16px 0;
+	font-weight: 600;
+	font-size: 0.875rem;
+	color: var(--gns-slate-700);
+	vertical-align: top;
+}
+
+.gns-settings-body .form-table td {
+	padding: 12px 0;
+	vertical-align: top;
+}
+
+.gns-settings-body .form-table tr:not(:last-child) th,
+.gns-settings-body .form-table tr:not(:last-child) td {
+	border-bottom: 1px solid var(--gns-slate-100);
+}
+
+/* ─── Inputs ─────────────────────────────────────────────────────────────── */
+.gns-settings-body input[type="text"],
+.gns-settings-body input[type="number"] {
+	border-color: var(--gns-slate-300);
+	border-radius: var(--gns-radius);
+	box-shadow: none;
+	transition: border-color var(--gns-transition), box-shadow var(--gns-transition);
+}
+
+.gns-settings-body input[type="text"]:focus,
+.gns-settings-body input[type="number"]:focus {
+	border-color: var(--gns-accent);
+	box-shadow: 0 0 0 2px var(--gns-accent-light);
+	outline: none;
+}
+
+/* ─── Checkbox labels ────────────────────────────────────────────────────── */
+.gns-checkbox-label {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin-bottom: 6px;
+	font-size: 0.875rem;
+	color: var(--gns-slate-700);
+	cursor: pointer;
+}
+
+.gns-checkbox-label input[type="checkbox"] {
+	margin: 0;
+	accent-color: var(--gns-accent);
+}
+
+/* ─── Description text ───────────────────────────────────────────────────── */
+.description {
+	color: var(--gns-slate-500);
+	font-size: 0.8125rem;
+	margin-top: 6px;
+}
+
+/* ─── Category checklist ─────────────────────────────────────────────────── */
+.gns-cat-list {
+	max-height: 22em;
+	overflow-y: auto;
+	overflow-x: hidden;
+	padding: 8px 10px;
+	border: 1px solid var(--gns-slate-200);
+	border-radius: var(--gns-radius);
+	background: var(--gns-slate-50);
+	margin: 6px 0 0;
+}
+
+.gns-cat-list li {
+	font-size: 0.875rem;
+	color: var(--gns-slate-700);
+	line-height: 1.6;
+}
+
+.gns-cat-list label {
+	cursor: pointer;
+}
+
+.gns-cat-list input[type="checkbox"] {
+	accent-color: var(--gns-accent);
+	margin-right: 4px;
+}
+
+ul.children {
+	padding-left: 1.25em;
+}
+
+/* ─── Submit button ──────────────────────────────────────────────────────── */
+.gns-settings-body .submit input[type="submit"] {
+	border-radius: var(--gns-radius);
+}
+
+/* ─── Admin notices (override WP inline styles) ──────────────────────────── */
+.gns-notice-compat {
+	padding: 12px 14px;
+	border-left: 4px solid var(--gns-danger);
+	background: var(--gns-danger-light);
+	border-radius: 0 var(--gns-radius) var(--gns-radius) 0;
+	margin-bottom: 16px;
+	font-weight: 600;
+	font-size: 0.875rem;
+	color: var(--gns-danger);
+}
+
+/* ─── Meta box ───────────────────────────────────────────────────────────── */
+#gns_news_section .inside {
+	padding: 8px 12px;
+}
+
+#gns_news_section label {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	font-size: 0.8125rem;
+	cursor: pointer;
+}
+
+#gns_news_section input[type="checkbox"] {
+	accent-color: var(--gns-accent);
+	margin: 0;
+}
+
+/* ─── Status/settings error badges ──────────────────────────────────────── */
+.gns-settings-body .notice-warning,
+.gns-settings-body .notice-error,
+.gns-settings-body .notice-success {
+	border-radius: 0 var(--gns-radius) var(--gns-radius) 0;
+	font-size: 0.875rem;
+}
+
+/* ─── Sub-label (IndexNow key label) ────────────────────────────────────── */
+.gns-sub-label {
+	display: block;
+	font-size: 0.8125rem;
+	font-weight: 600;
+	color: var(--gns-slate-700);
+	margin: 12px 0 6px;
+}
+
+/* ─── Key row (input + buttons) ─────────────────────────────────────────── */
+.gns-key-row {
+	display: flex;
+	gap: 6px;
+	align-items: center;
+	flex-wrap: wrap;
+}
+
+.gns-key-row .regular-text {
+	flex: 1 1 260px;
+	min-width: 180px;
+}
+
+/* ─── Monospace input ────────────────────────────────────────────────────── */
+.gns-mono {
+	font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace;
+	font-size: 0.8125rem;
+	letter-spacing: 0.04em;
+}
+
+/* ─── Schema type list ───────────────────────────────────────────────────── */
+.gns-type-list {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	margin-bottom: 10px;
+}
+
+.gns-type-option {
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+	padding: 10px 12px;
+	border: 1px solid var(--gns-slate-200);
+	border-radius: var(--gns-radius);
+	cursor: pointer;
+	transition: border-color var(--gns-transition), background var(--gns-transition);
+	background: var(--gns-slate-50);
+}
+
+.gns-type-option:hover {
+	border-color: var(--gns-slate-300);
+	background: #fff;
+}
+
+.gns-type-option--selected {
+	border-color: var(--gns-accent);
+	background: var(--gns-accent-light);
+}
+
+.gns-type-option input[type="radio"] {
+	margin-top: 2px;
+	accent-color: var(--gns-accent);
+	flex-shrink: 0;
+}
+
+.gns-type-name {
+	font-weight: 600;
+	font-size: 0.875rem;
+	color: var(--gns-slate-900);
+	font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace;
+	flex-shrink: 0;
+	min-width: 220px;
+}
+
+.gns-type-desc {
+	font-size: 0.8125rem;
+	color: var(--gns-slate-500);
+	line-height: 1.5;
+}
+
+/* ─── Meta box ping status ───────────────────────────────────────────────── */
+.gns-meta-divider {
+	border: 0;
+	border-top: 1px solid var(--gns-slate-200);
+	margin: 10px 0;
+}
+
+.gns-ping-status {
+	font-size: 0.8125rem;
+}
+
+.gns-ping-last {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	margin: 0 0 8px;
+	color: var(--gns-slate-700);
+	font-size: 0.8125rem;
+}
+
+.gns-ping-last .dashicons {
+	color: var(--gns-success);
+	font-size: 15px;
+	width: 15px;
+	height: 15px;
+}
+
+.gns-ping-none {
+	color: var(--gns-slate-500);
+}
+
+.gns-manual-ping-btn {
+	margin-bottom: 4px;
+}
+
+.gns-ping-feedback {
+	display: inline-block;
+	font-size: 0.8125rem;
+	margin-left: 6px;
+	font-weight: 500;
+}
+
+.gns-ping-ok {
+	color: var(--gns-success);
+}
+
+.gns-ping-err {
+	color: var(--gns-danger);
+}
+
+/* ─── IndexNow key wrap (shown/hidden) ──────────────────────────────────── */
+.gns-indexnow-key {
+	margin-top: 12px;
+}
