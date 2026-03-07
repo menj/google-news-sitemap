@@ -28,6 +28,7 @@ function gns_do_uninstall() {
 	delete_metadata( 'post', 0, '_gns_news_exclude', '', true );
 	delete_metadata( 'post', 0, '_gns_last_ping', '', true );
 	delete_metadata( 'post', 0, '_gns_last_ping_results', '', true );
+	delete_metadata( 'post', 0, '_gns_embargo_until', '', true );
 
 	// Remove plugin options.
 	delete_option( 'gns_version' );
@@ -36,8 +37,13 @@ function gns_do_uninstall() {
 	delete_option( 'gns_ping' );
 	delete_option( 'gns_schema' );
 
+	// Drop ping log table and remove its schema version option.
+	$wpdb->query( 'DROP TABLE IF EXISTS ' . $wpdb->prefix . 'gns_ping_log' ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+	delete_option( 'gns_ping_log_schema' );
+
 	// Remove scheduled events.
 	wp_clear_scheduled_hook( 'gns_keep_alive' );
+	wp_clear_scheduled_hook( 'gns_ping_log_purge' );
 
 	// Restore WordPress core sitemaps.
 	flush_rewrite_rules( false );

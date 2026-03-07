@@ -77,5 +77,11 @@ function gns_upgrade( $db_version ) {
 		) );
 	}
 
+	// 1.1.0 → 1.2.0: create ping log table.
+	if ( version_compare( $db_version, '1.2.0', '<' ) ) {
+		GNS\Ping_Log::install();
+		GNS\Ping_Log::schedule_purge();
+	}
+
 	do_action( 'gns_upgrade', $db_version );
 }

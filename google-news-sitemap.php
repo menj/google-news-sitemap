@@ -3,7 +3,7 @@
  * Plugin Name: Google News Sitemap
  * Plugin URI:  https://github.com/MENJ/google-news-sitemap
  * Description: Generates a standards-compliant Google News XML sitemap and provides per-post inclusion controls.
- * Version:     1.1.0
+ * Version:     1.2.2
  * Text Domain: google-news-sitemap
  * Requires at least: 5.5
  * Requires PHP: 7.4
@@ -14,7 +14,7 @@
 
 defined( 'WPINC' ) || die;
 
-define( 'GNS_VERSION',  '1.1.0' );
+define( 'GNS_VERSION',  '1.2.2' );
 define( 'GNS_DIR',      __DIR__ );
 define( 'GNS_BASENAME', plugin_basename( __FILE__ ) );
 
